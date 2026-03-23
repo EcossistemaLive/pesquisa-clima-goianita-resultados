@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico de Clima Organizacional — Casas Goianita · Março 2026</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6.5 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Chart.js 4.x -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* ==========================================
+       DESIGN SYSTEM V6.0 — GOIANITA
+    ========================================== */
+    :root {
+      --dark:        #030d17;
+      --dark-mid:    #071627;
+      --dark-card:   #0a1e30;
+      --terra:       #8B3E2F;
+      --terra-light: #a94f3d;
+      --verde:       #4B5320;
+      --verde-light: #5e6a28;
+      --dourado:     #C59331;
+      --dourado-light: #d4a84a;
+      --areia:       #D2C5B1;
+      --areia-dim:   #9e9387;
+      --branco:      #ffffff;
+      --vermelho:    #c0392b;
+      --alerta:      #e67e22;
+
+      --glass-bg:    rgba(255,255,255,0.06);
+      --glass-border:rgba(197,147,49,0.2);
+      --glass-shadow:0 8px 32px rgba(0,0,0,0.4);
+
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 6px;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', sans-serif;
+      --font-ui:      'Poppins', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--dark);
+      color: var(--areia);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================
+       UTILS
+    ========================================== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 64px 0;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--areia);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--areia-dim);
+      margin-bottom: 40px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--dourado), transparent);
+      margin: 12px 0 36px;
+    }
+
+    /* ==========================================
+       GLASS CARD
+    ========================================== */
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 28px;
+    }
+
+    /* ==========================================
+       HEADER
+    ========================================== */
+    header {
+      background: linear-gradient(180deg, rgba(3,13,23,0.98) 0%, rgba(7,22,39,0.96) 100%);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 32px 0 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(197,147,49,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(139,62,47,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--terra), var(--dourado));
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      color: var(--branco);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--areia);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+    }
+
+    .logo-text p {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--areia-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .header-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .badge-confidential {
+      background: rgba(192,57,43,0.15);
+      border: 1px solid rgba(192,57,43,0.5);
+      color: #e74c3c;
+    }
+
+    .badge-info {
+      background: rgba(197,147,49,0.12);
+      border: 1px solid rgba(197,147,49,0.35);
+      color: var(--dourado);
+    }
+
+    .header-subtitle {
+      margin-top: 28px;
+    }
+
+    .header-subtitle h2 {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--areia);
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+    }
+
+    .header-subtitle h2 span {
+      color: var(--dourado);
+    }
+
+    .header-subtitle p {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--areia-dim);
+      margin-top: 10px;
+      max-width: 600px;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .header-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--areia-dim);
+    }
+
+    .header-meta-item i {
+      color: var(--dourado);
+    }
+
+    /* ==========================================
+       KPI HERO CARDS
+    ========================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(12px);
+      padding: 28px 24px;
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .kpi-card.kpi-dourado::before { background: linear-gradient(90deg, var(--dourado), transparent); }
+    .kpi-card.kpi-vermelho::before { background: linear-gradient(90deg, var(--vermelho), transparent); }
+    .kpi-card.kpi-areia::before   { background: linear-gradient(90deg, var(--alerta), transparent); }
+    .kpi-card.kpi-verde::before   { background: linear-gradient(90deg, var(--verde), transparent); }
+
+    .kpi-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card.kpi-dourado .kpi-icon { background: rgba(197,147,49,0.15); color: var(--dourado); }
+    .kpi-card.kpi-vermelho .kpi-icon { background: rgba(192,57,43,0.15); color: #e74c3c; }
+    .kpi-card.kpi-areia .kpi-icon   { background: rgba(230,126,34,0.15); color: var(--alerta); }
+    .kpi-card.kpi-verde .kpi-icon   { background: rgba(75,83,32,0.25); color: #8fa630; }
+
+    .kpi-label {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--areia-dim);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .kpi-card.kpi-dourado .kpi-value { color: var(--dourado); }
+    .kpi-card.kpi-vermelho .kpi-value { color: #e74c3c; }
+    .kpi-card.kpi-areia .kpi-value   { color: var(--alerta); }
+    .kpi-card.kpi-verde .kpi-value   { color: #8fa630; }
+
+    .kpi-desc {
+      font-size: 0.78rem;
+      color: var(--areia-dim);
+      line-height: 1.4;
+    }
+
+    /* ==========================================
+       GRIDS
+    ========================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================
+       CHART CONTAINERS
+    ========================================== */
+    .chart-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(12px);
+      padding: 28px;
+    }
+
+    .chart-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--areia);
+      margin-bottom: 4px;
+    }
+
+    .chart-card .chart-subtitle {
+      font-size: 0.78rem;
+      color: var(--areia-dim);
+      margin-bottom: 24px;
+      font-family: var(--font-body);
+    }
+
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    /* ==========================================
+       TABELA COMPARATIVA
+    ========================================== */
+    .table-compare {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+    }
+
+    .table-compare th {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--areia-dim);
+      padding: 10px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .table-compare td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: var(--areia);
+    }
+
+    .table-compare tr:last-child td { border-bottom: none; }
+    .table-compare tr:hover td { background: rgba(255,255,255,0.03); }
+
+    .metric-label {
+      font-weight: 500;
+      color: var(--areia);
+    }
+
+    .value-cell {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .value-terra { color: var(--terra-light); }
+    .value-verde { color: #8fa630; }
+    .value-dourado { color: var(--dourado); }
+    .value-alert { color: #e74c3c; }
+
+    .mini-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--areia-dim);
+    }
+
+    .mini-bar-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 1px;
+      transition: width 1s ease;
+    }
+
+    /* ==========================================
+       ALERT CARDS
+    ========================================== */
+    .alert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .alert-grid { grid-template-columns: 1fr; }
+    }
+
+    .alert-card {
+      background: var(--glass-bg);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(12px);
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+    }
+
+    .alert-card.alert-critical {
+      border: 1px solid rgba(192,57,43,0.5);
+      background: rgba(192,57,43,0.06);
+    }
+
+    .alert-card.alert-warning {
+      border: 1px solid rgba(230,126,34,0.45);
+      background: rgba(230,126,34,0.06);
+    }
+
+    .alert-card.alert-positive {
+      border: 1px solid rgba(75,83,32,0.5);
+      background: rgba(75,83,32,0.1);
+    }
+
+    .alert-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .alert-card.alert-critical .alert-icon { color: #e74c3c; }
+    .alert-card.alert-warning .alert-icon  { color: var(--alerta); }
+    .alert-card.alert-positive .alert-icon { color: #8fa630; }
+
+    .alert-content h4 {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .alert-card.alert-critical .alert-content h4 { color: #e74c3c; }
+    .alert-card.alert-warning .alert-content h4  { color: var(--alerta); }
+    .alert-card.alert-positive .alert-content h4 { color: #8fa630; }
+
+    .alert-content p {
+      font-size: 0.85rem;
+      color: var(--areia);
+      line-height: 1.55;
+    }
+
+    .alert-content strong {
+      color: var(--areia);
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       NPS VISUALIZATION
+    ========================================== */
+    .nps-container {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .nps-bar {
+      display: flex;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .nps-detractors {
+      background: linear-gradient(90deg, #8b0000, #c0392b);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 0.8rem; font-weight: 600;
+    }
+
+    .nps-passives {
+      background: linear-gradient(90deg, #7d6608, #b8860b);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 0.8rem; font-weight: 600;
+    }
+
+    .nps-promoters {
+      background: linear-gradient(90deg, #1a5e1f, #2e7d32);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 0.8rem; font-weight: 600;
+    }
+
+    .nps-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--areia-dim);
+      margin-bottom: 4px;
+    }
+
+    .nps-score-display {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .nps-score-number {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 700;
+      color: #e74c3c;
+      line-height: 1;
+    }
+
+    .nps-score-label {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--areia-dim);
+      margin-top: 4px;
+    }
+
+    .nps-formula {
+      font-size: 0.78rem;
+      color: var(--areia-dim);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    /* ==========================================
+       QUOTE CARDS
+    ========================================== */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .quotes-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .quotes-grid { grid-template-columns: 1fr; }
+    }
+
+    .quote-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(12px);
+      padding: 28px 24px;
+      position: relative;
+    }
+
+    .quote-mark {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--dourado);
+      opacity: 0.3;
+      position: absolute;
+      top: -10px; left: 20px;
+      line-height: 1;
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--areia);
+      line-height: 1.65;
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+    }
+
+    .quote-source {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--areia-dim);
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .quote-source span {
+      color: var(--dourado);
+      opacity: 0.8;
+    }
+
+    /* ==========================================
+       PLANO DE AÇÃO
+    ========================================== */
+    .sprint-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .sprint-grid { grid-template-columns: 1fr; }
+    }
+
+    .sprint-card {
+      background: var(--glass-bg);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    .sprint-header {
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sprint-card.sprint-1 .sprint-header { background: rgba(192,57,43,0.18); border-bottom: 1px solid rgba(192,57,43,0.3); }
+    .sprint-card.sprint-2 .sprint-header { background: rgba(197,147,49,0.18); border-bottom: 1px solid rgba(197,147,49,0.3); }
+    .sprint-card.sprint-3 .sprint-header { background: rgba(75,83,32,0.2); border-bottom: 1px solid rgba(75,83,32,0.35); }
+
+    .sprint-header i { font-size: 1.2rem; }
+    .sprint-card.sprint-1 .sprint-header i { color: #e74c3c; }
+    .sprint-card.sprint-2 .sprint-header i { color: var(--dourado); }
+    .sprint-card.sprint-3 .sprint-header i { color: #8fa630; }
+
+    .sprint-header-text h4 {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .sprint-card.sprint-1 .sprint-header-text h4 { color: #e74c3c; }
+    .sprint-card.sprint-2 .sprint-header-text h4 { color: var(--dourado); }
+    .sprint-card.sprint-3 .sprint-header-text h4 { color: #8fa630; }
+
+    .sprint-header-text p {
+      font-size: 0.72rem;
+      color: var(--areia-dim);
+      margin-top: 2px;
+    }
+
+    .sprint-body {
+      padding: 20px 24px;
+      border: 1px solid var(--glass-border);
+      border-top: none;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+    }
+
+    .sprint-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sprint-item:last-child { border-bottom: none; }
+
+    .sprint-num {
+      width: 24px; height: 24px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700;
+      flex-shrink: 0;
+      font-family: var(--font-ui);
+    }
+
+    .sprint-card.sprint-1 .sprint-num { background: rgba(192,57,43,0.2); color: #e74c3c; }
+    .sprint-card.sprint-2 .sprint-num { background: rgba(197,147,49,0.2); color: var(--dourado); }
+    .sprint-card.sprint-3 .sprint-num { background: rgba(75,83,32,0.2); color: #8fa630; }
+
+    .sprint-item-text {
+      font-size: 0.84rem;
+      color: var(--areia);
+      line-height: 1.45;
+    }
+
+    .sprint-item-text strong {
+      display: block;
+      font-weight: 600;
+      color: var(--areia);
+      font-size: 0.86rem;
+    }
+
+    .sprint-item-text span {
+      font-size: 0.78rem;
+      color: var(--areia-dim);
+    }
+
+    /* ==========================================
+       TEMAS TRANSVERSAIS
+    ========================================== */
+    .themes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .theme-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+    }
+
+    .theme-rank {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--dourado);
+      opacity: 0.5;
+      min-width: 36px;
+      text-align: center;
+    }
+
+    .theme-icon {
+      font-size: 1.1rem;
+      color: var(--dourado);
+      min-width: 24px;
+    }
+
+    .theme-text h4 {
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--areia);
+    }
+
+    .theme-text p {
+      font-size: 0.78rem;
+      color: var(--areia-dim);
+      margin-top: 2px;
+    }
+
+    .theme-bars {
+      margin-left: auto;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .theme-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    .theme-dot.active { background: var(--dourado); }
+    .theme-dot.inactive { background: rgba(255,255,255,0.1); }
+
+    /* ==========================================
+       LOJA INDICATOR CHIP
+    ========================================== */
+    .loja-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.06em;
+    }
+
+    .loja-85   { background: rgba(139,62,47,0.2);  border: 1px solid rgba(139,62,47,0.5);  color: #c96d5a; }
+    .loja-t4   { background: rgba(75,83,32,0.2);   border: 1px solid rgba(75,83,32,0.5);   color: #8fa630; }
+    .loja-135  { background: rgba(197,147,49,0.2); border: 1px solid rgba(197,147,49,0.5); color: var(--dourado); }
+
+    /* ==========================================
+       FOOTER
+    ========================================== */
+    footer {
+      background: rgba(7,22,39,0.8);
+      border-top: 1px solid var(--glass-border);
+      padding: 32px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-text {
+      font-size: 0.78rem;
+      color: var(--areia-dim);
+      font-family: var(--font-body);
+    }
+
+    .footer-text strong {
+      color: var(--dourado);
+      font-weight: 600;
+    }
+
+    .footer-brand {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--areia-dim);
+    }
+
+    .footer-brand span {
+      color: var(--terra-light);
+    }
+
+    /* ==========================================
+       SCROLLBAR
+    ========================================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark-mid); }
+    ::-webkit-scrollbar-thumb { background: var(--terra); border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--terra-light); }
+
+    /* ==========================================
+       RESPONSIVE
+    ========================================== */
+    @media (max-width: 768px) {
+      .section-title { font-size: 1.5rem; }
+      .header-subtitle h2 { font-size: 1.8rem; }
+      .kpi-value { font-size: 2.2rem; }
+      .container { padding: 0 16px; }
+    }
+
+    /* Cooperacao section */
+    .coop-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .coop-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .coop-bar-label {
+      font-size: 0.8rem;
+      color: var(--areia);
+      min-width: 60px;
+    }
+
+    .coop-bar-track {
+      flex: 1;
+      height: 28px;
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .coop-bar-fill {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+      transition: width 1.2s ease;
+    }
+
+    .coop-bar-pct {
+      font-size: 0.78rem;
+      color: var(--areia-dim);
+      min-width: 36px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==========================================
+     HEADER
+========================================== -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="header-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-house-chimney"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Casas Goianita</h1>
+          <p>Diagnóstico Organizacional · 2026</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-confidential">
+          <i class="fa-solid fa-lock"></i>
+          Confidencial — Uso interno
+        </span>
+        <span class="badge badge-info">
+          <i class="fa-solid fa-users"></i>
+          14 respondentes · 3 lojas
+        </span>
+      </div>
+    </div>
+
+    <div class="header-subtitle">
+      <h2>Diagnóstico de <span>Clima Organizacional</span></h2>
+      <p>Análise executiva baseada em pesquisa aplicada em Março de 2026 nas unidades Loja 85, Loja T4 e Loja 135. Dados coletados via formulário digital, tratados e consolidados para orientação estratégica.</p>
+      <div class="header-meta">
+        <div class="header-meta-item">
+          <i class="fa-regular fa-calendar"></i>
+          Março 2026
+        </div>
+        <div class="header-meta-item">
+          <i class="fa-solid fa-building-user"></i>
+          3 unidades avaliadas
+        </div>
+        <div class="header-meta-item">
+          <i class="fa-solid fa-chart-bar"></i>
+          14 respostas válidas
+        </div>
+        <div class="header-meta-item">
+          <i class="fa-solid fa-briefcase"></i>
+          Múltiplos cargos representados
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ==========================================
+     SEÇÃO 2: KPIs HERO
+========================================== -->
+<section class="section" id="kpis">
+  <div class="container">
+    <p class="section-subtitle"><i class="fa-solid fa-gauge-high" style="color:var(--dourado); margin-right:8px;"></i>Indicadores Globais</p>
+    <h2 class="section-title">Visão Geral da Saúde Organizacional</h2>
+    <div class="divider"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-dourado">
+        <div class="kpi-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+        <div class="kpi-label">Clima Geral</div>
+        <div class="kpi-value">8.1<span style="font-size:1.4rem;">/10</span></div>
+        <div class="kpi-desc">Percepção média do ambiente de trabalho. Indica terreno fértil — com pontos de atenção críticos em subgrupos.</div>
+      </div>
+
+      <div class="kpi-card kpi-vermelho">
+        <div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="kpi-label">NPS Interno</div>
+        <div class="kpi-value">−57</div>
+        <div class="kpi-desc"><strong style="color:#e74c3c;">Zona crítica.</strong> 1 promotor · 4 passivos · 9 detratores. Indica baixo engajamento e risco de rotatividade.</div>
+      </div>
+
+      <div class="kpi-card kpi-areia">
+        <div class="kpi-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+        <div class="kpi-label">Motivação Média</div>
+        <div class="kpi-value">6.5<span style="font-size:1.4rem;">/10</span></div>
+        <div class="kpi-desc">Abaixo do esperado. Assimetria alta entre lojas: T4 e 135 com desempenho inferior. Requer ação imediata.</div>
+      </div>
+
+      <div class="kpi-card kpi-verde">
+        <div class="kpi-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="kpi-label">Interesse em Aprender</div>
+        <div class="kpi-value">8.3<span style="font-size:1.4rem;">/10</span></div>
+        <div class="kpi-desc"><strong style="color:#8fa630;">Ponto forte.</strong> Alta receptividade a treinamentos. T4 com 100% de engajamento (10/10). Base sólida para capacitação.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SEÇÃO 3: COMPARATIVO POR LOJA
+========================================== -->
+<section class="section" id="comparativo">
+  <div class="container">
+    <p class="section-subtitle"><i class="fa-solid fa-store" style="color:var(--dourado); margin-right:8px;"></i>Comparativo por Unidade</p>
+    <h2 class="section-title">Análise Detalhada por Loja</h2>
+    <div class="divider"></div>
+
+    <div class="grid-2">
+      <div class="chart-card">
+        <h3>Métricas-Chave por Loja</h3>
+        <p class="chart-subtitle">Clima, Motivação e Interesse em Aprender (escala 0–10)</p>
+        <div class="chart-wrapper" style="height:300px;">
+          <canvas id="chartComparativo"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Tabela Comparativa</h3>
+        <p class="chart-subtitle">Médias consolidadas por indicador e unidade</p>
+        <table class="table-compare">
+          <thead>
+            <tr>
+              <th>Indicador</th>
+              <th><span class="loja-chip loja-85">85</span></th>
+              <th><span class="loja-chip loja-t4">T4</span></th>
+              <th><span class="loja-chip loja-135">135</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="metric-label"><i class="fa-solid fa-cloud-sun" style="color:var(--dourado); margin-right:6px;"></i>Clima</td>
+              <td class="value-cell value-terra">7.2</td>
+              <td class="value-cell value-verde">9.3</td>
+              <td class="value-cell value-dourado">8.5</td>
+            </tr>
+            <tr>
+              <td class="metric-label"><i class="fa-solid fa-heart" style="color:#e74c3c; margin-right:6px;"></i>NPS (média)</td>
+              <td class="value-cell value-alert">4.2</td>
+              <td class="value-cell value-alert">4.5</td>
+              <td class="value-cell value-alert">5.5</td>
+            </tr>
+            <tr>
+              <td class="metric-label"><i class="fa-solid fa-fire-flame-curved" style="color:var(--alerta); margin-right:6px;"></i>Motivação</td>
+              <td class="value-cell value-terra">7.8</td>
+              <td class="value-cell value-alert">5.0</td>
+              <td class="value-cell value-alert">5.5</td>
+            </tr>
+            <tr>
+              <td class="metric-label"><i class="fa-solid fa-graduation-cap" style="color:#8fa630; margin-right:6px;"></i>Interesse</td>
+              <td class="value-cell value-terra">7.5</td>
+              <td class="value-cell value-verde" style="font-weight:700;">10.0 ★</td>
+              <td class="value-cell value-dourado">9.0</td>
+            </tr>
+            <tr>
+              <td class="metric-label"><i class="fa-solid fa-users" style="color:var(--areia-dim); margin-right:6px;"></i>Respondentes</td>
+              <td style="color:var(--areia-dim);">6</td>
+              <td style="color:var(--areia-dim);">4</td>
+              <td style="color:var(--areia-dim);">2</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:20px;">
+          <div style="font-size:0.72rem; font-family:var(--font-ui); letter-spacing:0.08em; text-transform:uppercase; color:var(--areia-dim); margin-bottom:12px;">Distribuição dos respondentes</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="loja-chip loja-85">85</span>
+              <span style="font-size:0.78rem; color:var(--areia-dim);">6 resp. (Vendas×5, Exp×1)</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="loja-chip loja-t4">T4</span>
+              <span style="font-size:0.78rem; color:var(--areia-dim);">4 resp. (Vendas×2, Caixa, Gte)</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="loja-chip loja-135">135</span>
+              <span style="font-size:0.78rem; color:var(--areia-dim);">2 resp. (Vendas, Gte)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     NPS VISUAL + COOPERAÇÃO
+========================================== -->
+<section class="section" id="nps-coop">
+  <div class="container">
+    <div class="grid-2">
+      <!-- NPS -->
+      <div class="nps-container">
+        <h3 style="font-family:var(--font-display); font-size:1.2rem; color:var(--areia); margin-bottom:4px;">NPS Interno Detalhado</h3>
+        <p style="font-size:0.78rem; color:var(--areia-dim); margin-bottom:8px;">Distribuição de Promotores, Passivos e Detratores</p>
+        <div class="nps-labels">
+          <span>Detratores (0–6)</span>
+          <span>Passivos (7–8)</span>
+          <span>Promotores (9–10)</span>
+        </div>
+        <div class="nps-bar">
+          <div class="nps-detractors" style="width:64.3%;">64% · 9</div>
+          <div class="nps-passives"   style="width:28.6%;">29% · 4</div>
+          <div class="nps-promoters"  style="width:7.1%;">7%·1</div>
+        </div>
+        <div class="nps-score-display">
+          <div class="nps-score-number">−57</div>
+          <div class="nps-score-label">NPS Interno — Zona Crítica</div>
+          <div class="nps-formula">Fórmula: % Promotores − % Detratores = 7% − 64% = −57</div>
+        </div>
+        <div style="margin-top:20px; padding:12px 16px; background:rgba(192,57,43,0.08); border-left:3px solid #e74c3c; border-radius:2px;">
+          <p style="font-size:0.8rem; color:var(--areia); line-height:1.5;">
+            <strong style="color:#e74c3c;">Interpretação:</strong> NPS abaixo de −50 indica que a maioria dos colaboradores não recomendaria a empresa como local de trabalho.
+            Scores entre −100 e −10 são considerados críticos e exigem intervenção imediata.
+          </p>
+        </div>
+      </div>
+
+      <!-- Cooperação -->
+      <div class="chart-card">
+        <h3>Cooperação entre Equipes</h3>
+        <p class="chart-subtitle">Como os colaboradores avaliam o trabalho em conjunto</p>
+        <div class="coop-bars" style="margin-top:10px;">
+          <div class="coop-bar-item">
+            <div class="coop-bar-label">Ótima</div>
+            <div class="coop-bar-track">
+              <div class="coop-bar-fill" style="width:50%; background:linear-gradient(90deg, #2e7d32, #4caf50);">7 respostas</div>
+            </div>
+            <div class="coop-bar-pct">50%</div>
+          </div>
+          <div class="coop-bar-item">
+            <div class="coop-bar-label">Boa</div>
+            <div class="coop-bar-track">
+              <div class="coop-bar-fill" style="width:14%; background:linear-gradient(90deg, #1565c0, #1976d2);">2</div>
+            </div>
+            <div class="coop-bar-pct">14%</div>
+          </div>
+          <div class="coop-bar-item">
+            <div class="coop-bar-label">Regular</div>
+            <div class="coop-bar-track">
+              <div class="coop-bar-fill" style="width:14%; background:linear-gradient(90deg, #7d6608, #f9a825);">2</div>
+            </div>
+            <div class="coop-bar-pct">14%</div>
+          </div>
+          <div class="coop-bar-item">
+            <div class="coop-bar-label">Ruim</div>
+            <div class="coop-bar-track">
+              <div class="coop-bar-fill" style="width:21%; background:linear-gradient(90deg, #8b0000, #c62828);">3 respostas</div>
+            </div>
+            <div class="coop-bar-pct">21%</div>
+          </div>
+        </div>
+        <div style="margin-top:24px; padding:12px 16px; background:rgba(197,147,49,0.08); border-left:3px solid var(--dourado); border-radius:2px;">
+          <p style="font-size:0.8rem; color:var(--areia); line-height:1.5;">
+            <strong style="color:var(--dourado);">Destaque:</strong> Metade das equipes reporta cooperação ótima — mas 35% classifica como regular ou ruim, sinalizando divisões internas que impactam o clima.
+          </p>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div style="font-size:0.78rem; color:var(--areia-dim); margin-bottom:10px;">Tempo de empresa dos respondentes:</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:0.75rem; padding:4px 10px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:2px; color:var(--areia);">+10 anos: 7 pessoas</span>
+            <span style="font-size:0.75rem; padding:4px 10px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:2px; color:var(--areia);">&lt;6 meses: 3 pessoas</span>
+            <span style="font-size:0.75rem; padding:4px 10px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:2px; color:var(--areia);">6m–2 anos: 2 pessoas</span>
+            <span style="font-size:0.75rem; padding:4px 10px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:2px; color:var(--areia);">2–10 anos: 2 pessoas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SEÇÃO 4: AVALIAÇÃO DE LIDERANÇA
+========================================== -->
+<section class="section" id="lideranca">
+  <div class="container">
+    <p class="section-subtitle"><i class="fa-solid fa-user-tie" style="color:var(--dourado); margin-right:8px;"></i>Avaliação de Liderança</p>
+    <h2 class="section-title">Radar de Competências de Gestão</h2>
+    <div class="divider"></div>
+
+    <div class="grid-2">
+      <div class="chart-card">
+        <h3>Radar por Loja — 8 Dimensões (escala 1–5)</h3>
+        <p class="chart-subtitle">Percepção dos colaboradores sobre a liderança imediata</p>
+        <div class="chart-wrapper" style="height:360px;">
+          <canvas id="chartRadar"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Dimensões Detalhadas</h3>
+        <p class="chart-subtitle">Comparação numérica por dimensão e unidade</p>
+        <div style="overflow-x:auto;">
+          <table class="table-compare">
+            <thead>
+              <tr>
+                <th>Dimensão</th>
+                <th><span class="loja-chip loja-85">85</span></th>
+                <th><span class="loja-chip loja-t4">T4</span></th>
+                <th><span class="loja-chip loja-135">135</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><i class="fa-solid fa-star" style="color:var(--dourado); margin-right:6px;"></i>Reconhecimento</td>
+                <td class="value-cell value-terra">3.8</td>
+                <td class="value-cell" style="color:#6b8f20;">2.75</td>
+                <td class="value-cell value-dourado">3.5</td>
+              </tr>
+              <tr>
+                <td><i class="fa-solid fa-person-walking" style="color:var(--areia-dim); margin-right:6px;"></i>Dar Exemplo</td>
+                <td class="value-cell value-alert">2.7</td>
+                <td class="value-cell value-terra">3.75</td>
+                <td class="value-cell value-verde" style="color:#8fa630;">4.0</td>
+              </tr>
+              <tr>
+                <td><i class="fa-solid fa-comments" style="color:var(--areia-dim); margin-right:6px;"></i>Feedback</td>
+                <td class="value-cell value-terra">3.0</td>
+                <td class="value-cell value-alert">2.5</td>
+                <td class="value-cell value-alert" style="color:#e74c3c;">2.0</td>
+              </tr>
+              <tr>
+                <td><i class="fa-solid fa-lightbulb" style="color:var(--areia-dim); margin-right:6px;"></i>Clareza</td>
+                <td class="value-cell value-terra">3.3</td>
+                <td class="value-cell value-alert">2.75</td>
+                <td class="value-cell value-alert">2.5</td>
+              </tr>
+              <tr>
+                <td><i class="fa-solid fa-list-check" style="color:var(--areia-dim); margin-right:6px;"></i>Organização</td>
+                <td class="value-cell value-terra">3.8</td>
+                <td class="value-cell value-alert">2.75</td>
+                <td class="value-cell value-alert">2.5</td>
+              </tr>
+              <tr>
+                <td><i class="fa-solid fa-hands-helping" style="color:var(--areia-dim); margin-right:6px;"></i>Apoio</td>
+                <td class="value-cell value-terra">3.8</td>
+                <td class="value-cell value-terra">3.75</td>
+                <td class="value-cell value-verde" style="color:#8fa630;">4.5</td>
+              </tr>
+              <tr>
+                <td><i class="fa-solid fa-door-open" style="color:var(--areia-dim); margin-right:6px;"></i>Abertura</td>
+                <td class="value-cell value-terra">3.0</td>
+                <td class="value-cell value-alert">2.75</td>
+                <td class="value-cell value-terra">3.0</td>
+              </tr>
+              <tr>
+                <td><i class="fa-solid fa-scale-balanced" style="color:var(--areia-dim); margin-right:6px;"></i>Respeito</td>
+                <td class="value-cell value-terra">3.8</td>
+                <td class="value-cell value-terra">3.25</td>
+                <td class="value-cell value-verde" style="color:#8fa630;">4.5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:16px; padding:12px 16px; background:rgba(192,57,43,0.08); border-left:3px solid #e74c3c; border-radius:2px;">
+          <p style="font-size:0.8rem; color:var(--areia); line-height:1.5;">
+            <strong style="color:#e74c3c;">Ponto crítico:</strong> Feedback é a dimensão mais baixa em todas as lojas (2.0–3.0/5). Ausência de retorno consistente corrói motivação e desenvolvimento. Loja 135 destaca-se negativamente em Feedback, Clareza e Organização.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SEÇÃO 5: COMPETÊNCIAS TÉCNICAS
+========================================== -->
+<section class="section" id="competencias">
+  <div class="container">
+    <p class="section-subtitle"><i class="fa-solid fa-brain" style="color:var(--dourado); margin-right:8px;"></i>Competências Técnicas</p>
+    <h2 class="section-title">Autoavaliação de Habilidades por Área</h2>
+    <div class="divider"></div>
+
+    <div class="grid-2">
+      <div class="chart-card">
+        <h3>Competências por Loja (escala 0–10)</h3>
+        <p class="chart-subtitle">Autoavaliação comparada entre unidades</p>
+        <div class="chart-wrapper" style="height:380px;">
+          <canvas id="chartCompetencias"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Média Geral por Área</h3>
+        <p class="chart-subtitle">Visão consolidada — Áreas críticas destacadas</p>
+        <div style="display:flex; flex-direction:column; gap:14px; margin-top:10px;">
+
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+              <span style="font-size:0.82rem; color:var(--areia);">
+                <i class="fa-solid fa-couch" style="color:#8fa630; margin-right:6px;"></i>Atendimento ao Cliente
+              </span>
+              <span style="font-family:var(--font-display); color:#8fa630; font-weight:600;">8.3</span>
+            </div>
+            <div class="mini-bar-track">
+              <div class="mini-bar-fill" style="width:83%; background:linear-gradient(90deg, #4B5320, #8fa630);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+              <span style="font-size:0.82rem; color:var(--areia);">
+                <i class="fa-solid fa-comment-dots" style="color:var(--dourado); margin-right:6px;"></i>Vocabulário Comercial
+              </span>
+              <span style="font-family:var(--font-display); color:var(--dourado); font-weight:600;">8.1</span>
+            </div>
+            <div class="mini-bar-track">
+              <div class="mini-bar-fill" style="width:81%; background:linear-gradient(90deg, var(--terra), var(--dourado));"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+              <span style="font-size:0.82rem; color:var(--areia);">
+                <i class="fa-solid fa-home" style="color:var(--terra-light); margin-right:6px;"></i>Conhecimento do Produto
+              </span>
+              <span style="font-family:var(--font-display); color:var(--terra-light); font-weight:600;">8.0</span>
+            </div>
+            <div class="mini-bar-track">
+              <div class="mini-bar-fill" style="width:80%; background:linear-gradient(90deg, #6d1e11, #a94f3d);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+              <span style="font-size:0.82rem; color:var(--areia);">
+                <i class="fa-solid fa-hand-holding-dollar" style="color:#7cb9e8; margin-right:6px;"></i>Técnicas de Venda
+              </span>
+              <span style="font-family:var(--font-display); color:#7cb9e8; font-weight:600;">7.9</span>
+            </div>
+            <div class="mini-bar-track">
+              <div class="mini-bar-fill" style="width:79%; background:linear-gradient(90deg, #1a3a5c, #7cb9e8);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+              <span style="font-size:0.82rem; color:var(--areia); display:flex; align-items:center; gap:6px;">
+                <i class="fa-solid fa-computer" style="color:var(--alerta); margin-right:0px;"></i>Sistema Olist
+                <span style="font-size:0.65rem; background:rgba(230,126,34,0.2); border:1px solid rgba(230,126,34,0.4); color:var(--alerta); padding:1px 6px; border-radius:2px; font-family:var(--font-ui); font-weight:700; letter-spacing:0.06em;">ATENÇÃO</span>
+              </span>
+              <span style="font-family:var(--font-display); color:var(--alerta); font-weight:600;">7.0</span>
+            </div>
+            <div class="mini-bar-track">
+              <div class="mini-bar-fill" style="width:70%; background:linear-gradient(90deg, #7d3400, #e67e22);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+              <span style="font-size:0.82rem; color:var(--areia); display:flex; align-items:center; gap:6px;">
+                <i class="fa-solid fa-boxes-stacked" style="color:#e74c3c; margin-right:0px;"></i>Expedição / Estoque
+                <span style="font-size:0.65rem; background:rgba(192,57,43,0.2); border:1px solid rgba(192,57,43,0.4); color:#e74c3c; padding:1px 6px; border-radius:2px; font-family:var(--font-ui); font-weight:700; letter-spacing:0.06em;">CRÍTICO</span>
+              </span>
+              <span style="font-family:var(--font-display); color:#e74c3c; font-weight:600;">6.3</span>
+            </div>
+            <div class="mini-bar-track">
+              <div class="mini-bar-fill" style="width:63%; background:linear-gradient(90deg, #5c0000, #c0392b);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px; padding:12px 16px; background:rgba(230,126,34,0.08); border-left:3px solid var(--alerta); border-radius:2px;">
+          <p style="font-size:0.8rem; color:var(--areia); line-height:1.5;">
+            <strong style="color:var(--alerta);">Prioridade de treinamento:</strong> Expedição (6.3) e Olist (7.0) são as menores competências técnicas declaradas e também as mais citadas como dificuldade. Convergência entre lacuna percebida e necessidade real.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SEÇÃO 6: ALERTAS E ACHADOS CRÍTICOS
+========================================== -->
+<section class="section" id="alertas">
+  <div class="container">
+    <p class="section-subtitle"><i class="fa-solid fa-bell" style="color:var(--dourado); margin-right:8px;"></i>Alertas e Achados</p>
+    <h2 class="section-title">Pontos Críticos e Destaques</h2>
+    <div class="divider"></div>
+
+    <div class="alert-grid">
+      <div class="alert-card alert-critical">
+        <div class="alert-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+        <div class="alert-content">
+          <h4>Crítico — NPS Interno −57</h4>
+          <p>Com 9 de 14 colaboradores como detratores (64%), o engajamento organizacional está em zona de risco severo. <strong>Apenas 1 promotor</strong> em toda a amostra. Este indicador, se não revertido, acelera rotatividade, contamina clima e repele talentos. Intervenção urgente em reconhecimento, comunicação e liderança é indispensável.</p>
+        </div>
+      </div>
+
+      <div class="alert-card alert-critical">
+        <div class="alert-icon"><i class="fa-solid fa-user-slash"></i></div>
+        <div class="alert-content">
+          <h4>Crítico — Colaborador sem esperança em mudança (Loja 85)</h4>
+          <p>Vendedor com <strong>mais de 10 anos de empresa</strong> avaliou clima em 2/10 e declarou "não acredito em mudanças". Avaliou liderança com 1–2/5 em praticamente todas as dimensões. Relata desigualdade de tratamento de gênero e fofoca como principal problema. Este perfil representa risco de contaminação de cultura e eventual passivo trabalhista.</p>
+        </div>
+      </div>
+
+      <div class="alert-card alert-warning">
+        <div class="alert-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="alert-content">
+          <h4>Atenção — Polarização na Loja T4</h4>
+          <p>Clima médio de <strong>9.25/10</strong> — o mais alto — porém NPS médio de 4.5 e motivação de 5.0. Novo colaborador (&lt;6 meses) deu NPS 1 e motivação 1. Reclamação documentada: gerente interrompe atendimentos ativos, quebrando a autonomia e o fluxo de venda. Outro respondente escreveu em maiúsculas: <em>"A FALTA DE RESPEITO COM OS COLABORADORES."</em></p>
+        </div>
+      </div>
+
+      <div class="alert-card alert-warning">
+        <div class="alert-icon"><i class="fa-solid fa-comment-slash"></i></div>
+        <div class="alert-content">
+          <h4>Atenção — Comunicação inexistente</h4>
+          <p>11 de 14 respondentes mencionaram, de alguma forma, <strong>falha de comunicação</strong>. O "rádio corredor" é o canal informal dominante. Ausência de reuniões regulares, alinhamentos e feedbacks estruturados cria vácuo de liderança e alimenta rumores. Temas de estoque, metas e processos chegam distorcidos ou não chegam.</p>
+        </div>
+      </div>
+
+      <div class="alert-card alert-positive">
+        <div class="alert-icon"><i class="fa-solid fa-check-circle"></i></div>
+        <div class="alert-content">
+          <h4>Positivo — T4 com 100% engajada em aprendizado</h4>
+          <p>Todos os 4 respondentes da Loja T4 deram nota <strong>10/10</strong> para interesse em aprender. Isso representa uma janela de oportunidade excepcional: a equipe está motivada a crescer e receptiva a treinamentos. Iniciar o programa de capacitação por esta unidade pode gerar quick wins e um efeito demonstrador para as demais lojas.</p>
+        </div>
+      </div>
+
+      <div class="alert-card alert-positive">
+        <div class="alert-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="alert-content">
+          <h4>Positivo — 8.3/10 de interesse geral em treinamento</h4>
+          <p>O maior indicador da pesquisa. Apesar do NPS crítico e da motivação abaixo do ideal, <strong>a vontade de se desenvolver é genuína</strong> em toda a organização. Treinamentos práticos e hands-on foram a escolha preferida por 9 dos 14 respondentes — seguido por material escrito (6) e aula/apresentação (4). A capacidade de aprendizado existe; falta estrutura para canalizá-la.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SEÇÃO 7: DISTRIBUIÇÕES QUALITATIVAS
+========================================== -->
+<section class="section" id="distribuicoes">
+  <div class="container">
+    <p class="section-subtitle"><i class="fa-solid fa-chart-pie" style="color:var(--dourado); margin-right:8px;"></i>Distribuições Qualitativas</p>
+    <h2 class="section-title">Preferências, Dificuldades e Motivações</h2>
+    <div class="divider"></div>
+
+    <div class="grid-3">
+      <div class="chart-card">
+        <h3>Formato Preferido de Treinamento</h3>
+        <p class="chart-subtitle">Múltipla escolha — 14 respondentes</p>
+        <div class="chart-wrapper" style="height:280px;">
+          <canvas id="chartFormato"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Principais Dificuldades</h3>
+        <p class="chart-subtitle">Múltipla escolha — citações por área</p>
+        <div class="chart-wrapper" style="height:280px;">
+          <canvas id="chartDificuldades"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>O Que Motiva</h3>
+        <p class="chart-subtitle">Múltipla escolha — fatores motivacionais</p>
+        <div class="chart-wrapper" style="height:280px;">
+          <canvas id="chartMotivacao"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     TEMAS TRANSVERSAIS
+========================================== -->
+<section class="section" id="temas">
+  <div class="container">
+    <p class="section-subtitle"><i class="fa-solid fa-magnifying-glass-chart" style="color:var(--dourado); margin-right:8px;"></i>Temas Transversais</p>
+    <h2 class="section-title">Padrões Identificados em Múltiplas Lojas</h2>
+    <div class="divider"></div>
+
+    <div class="themes-list">
+      <div class="theme-item">
+        <div class="theme-rank">1</div>
+        <div class="theme-icon"><i class="fa-solid fa-comment-slash"></i></div>
+        <div class="theme-text">
+          <h4>Falta de comunicação interna</h4>
+          <p>Citada por 11/14 respondentes de alguma forma. "Rádio corredor" como canal principal.</p>
+        </div>
+        <div class="theme-bars">
+          <div class="theme-dot active"></div><div class="theme-dot active"></div><div class="theme-dot active"></div>
+        </div>
+      </div>
+      <div class="theme-item">
+        <div class="theme-rank">2</div>
+        <div class="theme-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
+        <div class="theme-text">
+          <h4>Ausência de reuniões e alinhamentos regulares</h4>
+          <p>Sem rituais de feedback ou alinhamento. Informações chegam distorcidas ou tardiamente.</p>
+        </div>
+        <div class="theme-bars">
+          <div class="theme-dot active"></div><div class="theme-dot active"></div><div class="theme-dot active"></div>
+        </div>
+      </div>
+      <div class="theme-item">
+        <div class="theme-rank">3</div>
+        <div class="theme-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+        <div class="theme-text">
+          <h4>Falta de estoque como impeditivo de vendas</h4>
+          <p>Citado especialmente em 85 e 135. Um respondente declara: "Tenho 36 anos aqui… os estoques sempre faltam."</p>
+        </div>
+        <div class="theme-bars">
+          <div class="theme-dot active"></div><div class="theme-dot active"></div><div class="theme-dot inactive"></div>
+        </div>
+      </div>
+      <div class="theme-item">
+        <div class="theme-rank">4</div>
+        <div class="theme-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+        <div class="theme-text">
+          <h4>Salário e comissão insuficientes</h4>
+          <p>Pedido explícito em 3 lojas. Remuneração variável mal estruturada desincentiva performance.</p>
+        </div>
+        <div class="theme-bars">
+          <div class="theme-dot active"></div><div class="theme-dot active"></div><div class="theme-dot inactive"></div>
+        </div>
+      </div>
+      <div class="theme-item">
+        <div class="theme-rank">5</div>
+        <div class="theme-icon"><i class="fa-solid fa-computer"></i></div>
+        <div class="theme-text">
+          <h4>Infraestrutura deficiente</h4>
+          <p>Computadores lentos (135), condições de banheiro e limpeza (85), uniformes antigos (múltiplos).</p>
+        </div>
+        <div class="theme-bars">
+          <div class="theme-dot active"></div><div class="theme-dot active"></div><div class="theme-dot inactive"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SEÇÃO 8: CITAÇÕES MARCANTES
+========================================== -->
+<section class="section" id="citacoes">
+  <div class="container">
+    <p class="section-subtitle"><i class="fa-solid fa-quote-left" style="color:var(--dourado); margin-right:8px;"></i>Vozes dos Colaboradores</p>
+    <h2 class="section-title">Citações Marcantes</h2>
+    <div class="divider"></div>
+
+    <div class="quotes-grid">
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <div class="quote-text">Nunca vi um simples elogio aqui.</div>
+        <div class="quote-source">
+          <span>Loja 85</span> · Vendedor · Mais de 10 anos
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <div class="quote-text">Nada mais frustrante do que perder venda por falta de produto.</div>
+        <div class="quote-source">
+          <span>Loja T4</span> · Vendedor · Menos de 6 meses
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <div class="quote-text">A comunicação na empresa é algo inexistente.</div>
+        <div class="quote-source">
+          <span>Loja T4</span> · Vendedor · Menos de 6 meses
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <div class="quote-text">Falta de diálogo, clareza, feedbacks frequentes, treinamentos adequados, uniformes.</div>
+        <div class="quote-source">
+          <span>Anônimo</span> · Cargo não informado
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <div class="quote-text">Os patrões precisam ouvir mais o que os funcionários têm a dizer.</div>
+        <div class="quote-source">
+          <span>Loja 135</span> · Gerente
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <div class="quote-text">Tenho 36 anos que trabalho aqui... os estoques sempre faltam.</div>
+        <div class="quote-source">
+          <span>Loja 85</span> · Vendedor · Mais de 10 anos
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SEÇÃO 9: PLANO DE TREINAMENTO
+========================================== -->
+<section class="section" id="plano">
+  <div class="container">
+    <p class="section-subtitle"><i class="fa-solid fa-rocket" style="color:var(--dourado); margin-right:8px;"></i>Plano de Ação</p>
+    <h2 class="section-title">Recomendações Prioritárias</h2>
+    <div class="divider"></div>
+
+    <div class="sprint-grid">
+      <!-- Sprint 1 -->
+      <div class="sprint-card sprint-1">
+        <div class="sprint-header">
+          <i class="fa-solid fa-bolt"></i>
+          <div class="sprint-header-text">
+            <h4>Sprint 1 — Imediato</h4>
+            <p>Próximas 2 semanas</p>
+          </div>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-item">
+            <div class="sprint-num">1</div>
+            <div class="sprint-item-text">
+              <strong>Treinamento Olist</strong>
+              <span>Nota mais baixa em todas as lojas. Mais citada como dificuldade. Impacto direto em vendas e expedição.</span>
+            </div>
+          </div>
+          <div class="sprint-item">
+            <div class="sprint-num">2</div>
+            <div class="sprint-item-text">
+              <strong>Reunião semanal institucionalizada</strong>
+              <span>Eliminar o "rádio corredor". Criar ritual semanal com pauta estruturada em cada loja.</span>
+            </div>
+          </div>
+          <div class="sprint-item">
+            <div class="sprint-num">3</div>
+            <div class="sprint-item-text">
+              <strong>Reconhecimento ativo</strong>
+              <span>Feedback positivo público e celebração de resultados. Simples e de alto impacto no clima.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sprint 2 -->
+      <div class="sprint-card sprint-2">
+        <div class="sprint-header">
+          <i class="fa-solid fa-calendar-check"></i>
+          <div class="sprint-header-text">
+            <h4>Sprint 2 — Médio Prazo</h4>
+            <p>Próximo mês</p>
+          </div>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-item">
+            <div class="sprint-num">4</div>
+            <div class="sprint-item-text">
+              <strong>Técnicas de venda + vocabulário</strong>
+              <span>Treinamento prático/hands-on preferido pela maioria. Combine com roleplay para máximo impacto.</span>
+            </div>
+          </div>
+          <div class="sprint-item">
+            <div class="sprint-num">5</div>
+            <div class="sprint-item-text">
+              <strong>Treinamento de expedição</strong>
+              <span>Menor score de competência técnica (6.3/10). Afeta diretamente disponibilidade de produto.</span>
+            </div>
+          </div>
+          <div class="sprint-item">
+            <div class="sprint-num">6</div>
+            <div class="sprint-item-text">
+              <strong>Protocolo de liderança</strong>
+              <span>Comunicação assertiva, feedbacks estruturados, respeito à autonomia do vendedor no atendimento.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estrutural -->
+      <div class="sprint-card sprint-3">
+        <div class="sprint-header">
+          <i class="fa-solid fa-building-columns"></i>
+          <div class="sprint-header-text">
+            <h4>Estrutural — Estratégico</h4>
+            <p>Próximo trimestre</p>
+          </div>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-item">
+            <div class="sprint-num">7</div>
+            <div class="sprint-item-text">
+              <strong>Revisão de política de estoque</strong>
+              <span>Causa de frustração de longa data. Impacto direto em vendas e motivação da equipe comercial.</span>
+            </div>
+          </div>
+          <div class="sprint-item">
+            <div class="sprint-num">8</div>
+            <div class="sprint-item-text">
+              <strong>Revisão de comissionamento</strong>
+              <span>Mencionado como desmotivador em 3 lojas. Estrutura atual não recompensa adequadamente performance.</span>
+            </div>
+          </div>
+          <div class="sprint-item">
+            <div class="sprint-num">9</div>
+            <div class="sprint-item-text">
+              <strong>Melhorias de infraestrutura</strong>
+              <span>Computadores (135), condições de banheiro/limpeza (85), renovação de uniformes. Sinaliza cuidado com o colaborador.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     FOOTER
+========================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-text">
+        Análise elaborada por <strong>EcossistemaLive</strong> — Consultoria Casas Goianita · Março 2026<br>
+        <span style="font-size:0.72rem; opacity:0.6;">Documento confidencial para uso interno da diretoria. Proibida reprodução ou distribuição não autorizada.</span>
+      </div>
+      <div class="footer-brand">
+        <i class="fa-solid fa-house-chimney" style="color:var(--terra); margin-right:6px;"></i>
+        Casas <span>Goianita</span> · Est. 1990
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==========================================
+     SCRIPTS — CHART.JS
+========================================== -->
+<script>
+  // ----------------------------------------
+  // GLOBAL DEFAULTS
+  // ----------------------------------------
+  Chart.defaults.color = '#D2C5B1';
+  Chart.defaults.borderColor = 'rgba(210,197,177,0.08)';
+  Chart.defaults.font.family = "'Inter', sans-serif";
+
+  const COLORS = {
+    terra:  '#8B3E2F',
+    terraL: '#c96d5a',
+    verde:  '#4B5320',
+    verdeL: '#8fa630',
+    dourado:'#C59331',
+    douradoL:'#d4a84a',
+    areia:  '#D2C5B1',
+    areiaD: '#9e9387',
+    vermelho: '#e74c3c',
+    alerta: '#e67e22',
+    azul:   '#3498db',
+    roxo:   '#9b59b6',
+    turquesa:'#1abc9c',
+  };
+
+  // ----------------------------------------
+  // CHART 1: COMPARATIVO POR LOJA
+  // ----------------------------------------
+  const ctxComp = document.getElementById('chartComparativo').getContext('2d');
+  new Chart(ctxComp, {
+    type: 'bar',
+    data: {
+      labels: ['Clima', 'NPS (escala 0-10)', 'Motivação', 'Interesse em Aprender'],
+      datasets: [
+        {
+          label: 'Loja 85',
+          data: [7.2, 4.2, 7.8, 7.5],
+          backgroundColor: 'rgba(139,62,47,0.7)',
+          borderColor: COLORS.terra,
+          borderWidth: 1.5,
+          borderRadius: 2,
+        },
+        {
+          label: 'Loja T4',
+          data: [9.25, 4.5, 5.0, 10.0],
+          backgroundColor: 'rgba(75,83,32,0.7)',
+          borderColor: COLORS.verde,
+          borderWidth: 1.5,
+          borderRadius: 2,
+        },
+        {
+          label: 'Loja 135',
+          data: [8.5, 5.5, 5.5, 9.0],
+          backgroundColor: 'rgba(197,147,49,0.7)',
+          borderColor: COLORS.dourado,
+          borderWidth: 1.5,
+          borderRadius: 2,
+        },
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: { color: COLORS.areia, font: { size: 12 }, padding: 16 }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(3,13,23,0.95)',
+          borderColor: 'rgba(197,147,49,0.3)',
+          borderWidth: 1,
+          titleColor: COLORS.areia,
+          bodyColor: COLORS.areiaD,
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: COLORS.areiaD, font: { size: 11 } },
+          grid: { color: 'rgba(210,197,177,0.06)' },
+        },
+        y: {
+          min: 0, max: 10,
+          ticks: { color: COLORS.areiaD, font: { size: 11 } },
+          grid: { color: 'rgba(210,197,177,0.06)' },
+        }
+      }
+    }
+  });
+
+  // ----------------------------------------
+  // CHART 2: RADAR — LIDERANÇA
+  // ----------------------------------------
+  const ctxRadar = document.getElementById('chartRadar').getContext('2d');
+  new Chart(ctxRadar, {
+    type: 'radar',
+    data: {
+      labels: ['Reconhecimento', 'Dar Exemplo', 'Feedback', 'Clareza', 'Organização', 'Apoio', 'Abertura', 'Respeito'],
+      datasets: [
+        {
+          label: 'Loja 85',
+          data: [3.8, 2.7, 3.0, 3.3, 3.8, 3.8, 3.0, 3.8],
+          backgroundColor: 'rgba(139,62,47,0.18)',
+          borderColor: COLORS.terra,
+          borderWidth: 2,
+          pointBackgroundColor: COLORS.terra,
+          pointRadius: 4,
+        },
+        {
+          label: 'Loja T4',
+          data: [2.75, 3.75, 2.5, 2.75, 2.75, 3.75, 2.75, 3.25],
+          backgroundColor: 'rgba(75,83,32,0.18)',
+          borderColor: COLORS.verde,
+          borderWidth: 2,
+          pointBackgroundColor: COLORS.verde,
+          pointRadius: 4,
+        },
+        {
+          label: 'Loja 135',
+          data: [3.5, 4.0, 2.0, 2.5, 2.5, 4.5, 3.0, 4.5],
+          backgroundColor: 'rgba(197,147,49,0.18)',
+          borderColor: COLORS.dourado,
+          borderWidth: 2,
+          pointBackgroundColor: COLORS.dourado,
+          pointRadius: 4,
+        },
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: { color: COLORS.areia, font: { size: 12 }, padding: 16 }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(3,13,23,0.95)',
+          borderColor: 'rgba(197,147,49,0.3)',
+          borderWidth: 1,
+          titleColor: COLORS.areia,
+          bodyColor: COLORS.areiaD,
+        }
+      },
+      scales: {
+        r: {
+          min: 0, max: 5,
+          ticks: {
+            stepSize: 1,
+            color: COLORS.areiaD,
+            font: { size: 10 },
+            backdropColor: 'transparent',
+          },
+          grid: { color: 'rgba(210,197,177,0.1)' },
+          angleLines: { color: 'rgba(210,197,177,0.1)' },
+          pointLabels: { color: COLORS.areia, font: { size: 11 } },
+        }
+      }
+    }
+  });
+
+  // ----------------------------------------
+  // CHART 3: COMPETÊNCIAS TÉCNICAS
+  // ----------------------------------------
+  const ctxComp2 = document.getElementById('chartCompetencias').getContext('2d');
+  new Chart(ctxComp2, {
+    type: 'bar',
+    data: {
+      labels: ['Produto', 'Venda', 'Atendimento', 'Olist', 'Expedição', 'Vocabulário'],
+      datasets: [
+        {
+          label: 'Loja 85',
+          data: [7.8, 8.3, 7.8, 6.5, 5.7, 7.7],
+          backgroundColor: 'rgba(139,62,47,0.7)',
+          borderColor: COLORS.terra,
+          borderWidth: 1.5,
+          borderRadius: 2,
+        },
+        {
+          label: 'Loja T4',
+          data: [8.75, 7.5, 8.5, 7.0, 7.25, 8.25],
+          backgroundColor: 'rgba(75,83,32,0.7)',
+          borderColor: COLORS.verde,
+          borderWidth: 1.5,
+          borderRadius: 2,
+        },
+        {
+          label: 'Loja 135',
+          data: [8.5, 8.5, 9.0, 7.5, 8.0, 9.5],
+          backgroundColor: 'rgba(197,147,49,0.7)',
+          borderColor: COLORS.dourado,
+          borderWidth: 1.5,
+          borderRadius: 2,
+        },
+      ]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: { color: COLORS.areia, font: { size: 12 }, padding: 16 }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(3,13,23,0.95)',
+          borderColor: 'rgba(197,147,49,0.3)',
+          borderWidth: 1,
+          titleColor: COLORS.areia,
+          bodyColor: COLORS.areiaD,
+        }
+      },
+      scales: {
+        x: {
+          min: 0, max: 10,
+          ticks: { color: COLORS.areiaD, font: { size: 11 } },
+          grid: { color: 'rgba(210,197,177,0.06)' },
+        },
+        y: {
+          ticks: { color: COLORS.areiaD, font: { size: 12 } },
+          grid: { color: 'rgba(210,197,177,0.06)' },
+        }
+      }
+    }
+  });
+
+  // ----------------------------------------
+  // CHART 4: FORMATO DE TREINAMENTO (DOUGHNUT)
+  // ----------------------------------------
+  const ctxFormato = document.getElementById('chartFormato').getContext('2d');
+  new Chart(ctxFormato, {
+    type: 'doughnut',
+    data: {
+      labels: ['Prático/Hands-on', 'Material escrito', 'Aula/Apresentação', 'Vídeo', 'Individual', 'Roleplay'],
+      datasets: [{
+        data: [9, 6, 4, 4, 2, 1],
+        backgroundColor: [
+          COLORS.terra,
+          COLORS.dourado,
+          COLORS.verde,
+          '#3498db',
+          '#9b59b6',
+          '#1abc9c',
+        ],
+        borderColor: '#030d17',
+        borderWidth: 3,
+        hoverOffset: 8,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '58%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: COLORS.areia,
+            font: { size: 11 },
+            padding: 12,
+            usePointStyle: true,
+            pointStyleWidth: 10,
+          }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(3,13,23,0.95)',
+          borderColor: 'rgba(197,147,49,0.3)',
+          borderWidth: 1,
+          titleColor: COLORS.areia,
+          bodyColor: COLORS.areiaD,
+          callbacks: {
+            label: function(ctx) {
+              return ` ${ctx.label}: ${ctx.parsed} citações`;
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // ----------------------------------------
+  // CHART 5: DIFICULDADES (HORIZONTAL BAR)
+  // ----------------------------------------
+  const ctxDif = document.getElementById('chartDificuldades').getContext('2d');
+  new Chart(ctxDif, {
+    type: 'bar',
+    data: {
+      labels: ['Sistema/Olist', 'Expedição', 'Vendas', 'Atendimento', 'Vocabulário', 'Financeiro', 'Produto'],
+      datasets: [{
+        label: 'Citações',
+        data: [6, 5, 5, 3, 3, 2, 2],
+        backgroundColor: [
+          'rgba(230,126,34,0.8)',
+          'rgba(192,57,43,0.8)',
+          'rgba(192,57,43,0.7)',
+          'rgba(197,147,49,0.7)',
+          'rgba(75,83,32,0.8)',
+          'rgba(52,152,219,0.7)',
+          'rgba(155,89,182,0.7)',
+        ],
+        borderColor: [
+          COLORS.alerta,
+          COLORS.vermelho,
+          COLORS.vermelho,
+          COLORS.dourado,
+          COLORS.verde,
+          '#3498db',
+          '#9b59b6',
+        ],
+        borderWidth: 1.5,
+        borderRadius: 2,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(3,13,23,0.95)',
+          borderColor: 'rgba(197,147,49,0.3)',
+          borderWidth: 1,
+          titleColor: COLORS.areia,
+          bodyColor: COLORS.areiaD,
+          callbacks: {
+            label: function(ctx) {
+              return ` ${ctx.parsed.x} citações`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: COLORS.areiaD, font: { size: 11 } },
+          grid: { color: 'rgba(210,197,177,0.06)' },
+        },
+        y: {
+          ticks: { color: COLORS.areiaD, font: { size: 11 } },
+          grid: { color: 'rgba(210,197,177,0.06)' },
+        }
+      }
+    }
+  });
+
+  // ----------------------------------------
+  // CHART 6: MOTIVAÇÕES (DOUGHNUT)
+  // ----------------------------------------
+  const ctxMot = document.getElementById('chartMotivacao').getContext('2d');
+  new Chart(ctxMot, {
+    type: 'doughnut',
+    data: {
+      labels: ['Colegas', 'Clientes', 'Crescimento', 'Reconhecimento', 'Estabilidade', 'Desafio'],
+      datasets: [{
+        data: [9, 8, 4, 3, 3, 1],
+        backgroundColor: [
+          COLORS.terra,
+          COLORS.dourado,
+          COLORS.verde,
+          '#3498db',
+          '#9b59b6',
+          '#1abc9c',
+        ],
+        borderColor: '#030d17',
+        borderWidth: 3,
+        hoverOffset: 8,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '58%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: COLORS.areia,
+            font: { size: 11 },
+            padding: 12,
+            usePointStyle: true,
+            pointStyleWidth: 10,
+          }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(3,13,23,0.95)',
+          borderColor: 'rgba(197,147,49,0.3)',
+          borderWidth: 1,
+          titleColor: COLORS.areia,
+          bodyColor: COLORS.areiaD,
+          callbacks: {
+            label: function(ctx) {
+              return ` ${ctx.label}: ${ctx.parsed} citações`;
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // ----------------------------------------
+  // INTERSECTION OBSERVER — ANIMATE SECTIONS
+  // ----------------------------------------
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.section').forEach(section => {
+    observer.observe(section);
+  });
+
+  // ----------------------------------------
+  // ANIMATE MINI BARS ON VISIBLE
+  // ----------------------------------------
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.mini-bar-fill').forEach(bar => {
+          const width = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => { bar.style.width = width; }, 100);
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.chart-card').forEach(card => {
+    barObserver.observe(card);
+  });
+</script>
+</body>
+</html>
